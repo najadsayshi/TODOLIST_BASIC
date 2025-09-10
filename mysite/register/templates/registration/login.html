@@ -1,0 +1,25 @@
+{%extends "main/base.html"%}
+
+{%block title %}
+LOGIN
+{%endblock%}
+
+
+{%block content %}
+{% load crispy_forms_tags %} 
+<form method="post" action="">
+
+    {% csrf_token %}
+
+    {{form|crispy}}
+
+    <p>dont have an account? <a href="/register/">click here</a></p>
+    <button type="submit" class="btn btn-success">login</button>
+</form>
+
+
+{%endblock%}
+
+
+
+

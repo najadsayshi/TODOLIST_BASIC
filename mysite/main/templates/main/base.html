@@ -1,0 +1,101 @@
+<!doctype html>
+
+<html>
+
+<head>
+
+    <!-- BOOTSTRAP -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <!-- CSS STYLING -->
+    <style>
+        .sidenenv{
+            height: 100%;
+            width: 160px;
+            position: fixed;
+            z-index: 1;
+            top: 0;
+            left: 0;
+            background-color: #111;
+            overflow-x:hidden ;
+            padding-top: 20px;
+
+        }
+
+        .sidenenv a{
+            padding: 6px 8px 6px 16px;
+            text-decoration: none;
+            font-size: 25px;
+            color: #818818;
+            display: block;
+        }
+
+        .sidenenv a:hover{
+            color: #f1f1f1;
+        }
+
+        .main{
+            margin-left: 160px;
+            padding: 0px 10px;
+        }
+
+    </style>
+
+
+    <title>{% block title %}Najad's site {% endblock %}</title>
+</head>
+
+
+
+
+
+<body>
+    <div class="sidenenv">
+
+        <a href="/home">home</a>
+        <a href="/create"> Create</a>
+        <a href="/3">view</a>
+        <form method="post" action="{% url 'logout' %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-link">Logout</button>
+        </form>
+        <a href="{% url 'login' %}" class="btn btn-link">Login</a>
+
+    </div>
+
+
+    
+    <div id="content" name = "content" class="main">
+        <div class = "row justify-content-center">
+            <div class="col-8">
+                <h1 class="mt-2"> NAJAD'S SITE </h1>
+                <hr  class="border border-primary border-3 opacity-75"> </hr> 
+                {% block content %}
+                <H1>HELLO</H1>
+
+                
+                {% endblock %}
+                
+                {%if user.is_authenticated %}
+                    {%block user_Auth%}
+                    <H3>wELCOME user</H3>
+                    {%endblock%}
+
+                {%else %}
+                    <h2>LOGIN BABES</h2>
+                {%endif%}
+            </div>
+
+        </div>
+        
+
+
+    </div>    
+</body>
+
+</html>
